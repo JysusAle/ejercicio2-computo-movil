@@ -1,0 +1,42 @@
+package com.jysusale.hyrulecompendium
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.jysusale.hyrulecompendium.ui.screens.MainScreen
+import com.jysusale.hyrulecompendium.ui.theme.HyruleCompendiumTheme
+import kotlinx.serialization.Serializable
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            HyruleCompendiumTheme {
+                val navController = rememberNavController()
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    NavHost(
+                        navController = navController,
+                        startDestination = HomeDestination,
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
+                        composable<HomeDestination> {
+                            MainScreen()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Serializable
+private data object HomeDestination

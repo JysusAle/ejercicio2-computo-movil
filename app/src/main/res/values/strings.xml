@@ -14,4 +14,9 @@
     <string name="error_invalid_credentials">Invalid email or password</string>
     <string name="home_subtitle">You are signed in to the demo home.</string>
     <string name="action_sign_out">Sign out</string>
+    <string name="category_creatures">Creatures</string>
+    <string name="category_equipment">Equipment</string>
+    <string name="category_materials">Materials</string>
+    <string name="category_monsters">Monsters</string>
+    <string name="category_treasure">Treasure</string>
 </resources>

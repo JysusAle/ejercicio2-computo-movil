@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original shield-and-compendium vector drawn for this project; no external artwork is used. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#C4A75C"
+        android:pathData="M54,8L94,22L90,57C88,76 73,91 54,101C35,91 20,76 18,57L14,22Z" />
+    <path
+        android:fillColor="#315A3D"
+        android:pathData="M54,16L86,27L83,57C81,72 69,84 54,92C39,84 27,72 25,57L22,27Z" />
+    <path
+        android:fillColor="#F4F1E6"
+        android:pathData="M30,37C39,34 48,36 53,41L53,72C47,67 39,66 30,69Z" />
+    <path
+        android:fillColor="#E8D8AF"
+        android:pathData="M78,37C69,34 60,36 55,41L55,72C61,67 69,66 78,69Z" />
+    <path
+        android:fillColor="#C4A75C"
+        android:pathData="M53,40h2v34h-2zM35,45h12v2L35,49zM35,53h12v2L35,57zM61,45h12v2L61,49zM61,53h12v2L61,57z" />
+</vector>

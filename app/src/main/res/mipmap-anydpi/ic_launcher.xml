@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- API 24-25 fallback: original local vector matching the adaptive launcher icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
     <path
-        android:fillColor="#183B2B"
+        android:fillColor="#183425"
         android:pathData="M0,0h48v48h-48z" />
     <path
-        android:fillColor="#DDF2D8"
-        android:pathData="M10,10h28v28h-28z" />
+        android:fillColor="#C4A75C"
+        android:pathData="M24,4L41,10L39,25C38,33 32,39 24,44C16,39 10,33 9,25L7,10Z" />
     <path
-        android:fillColor="#347A50"
-        android:pathData="M14,14h9v20h-9zM25,14h9v20h-9z" />
+        android:fillColor="#315A3D"
+        android:pathData="M24,8L37,13L35,25C34,31 29,36 24,39C19,36 14,31 13,25L11,13Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M23,16h2v18h-2z" />
+        android:fillColor="#F4F1E6"
+        android:pathData="M16,17C19,16 22,17 23,19L23,31C21,29 18,29 16,30ZM32,17C29,16 26,17 25,19L25,31C27,29 30,29 32,30Z" />
+    <path
+        android:fillColor="#C4A75C"
+        android:pathData="M23,18h2v14h-2z" />
 </vector>

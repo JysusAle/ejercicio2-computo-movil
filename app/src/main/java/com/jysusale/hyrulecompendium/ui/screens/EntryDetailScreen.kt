@@ -1,14 +1,18 @@
 package com.jysusale.hyrulecompendium.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jysusale.hyrulecompendium.R
@@ -124,17 +129,24 @@ private fun EntryDetails(
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        EntryImage(
-            imageUrl = entry.image,
-            contentDescription = if (imageAvailable) {
-                stringResource(R.string.entry_image_description, name)
-            } else {
-                null
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 220.dp, max = 300.dp)
-        )
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            EntryImage(
+                imageUrl = entry.image,
+                contentDescription = if (imageAvailable) {
+                    stringResource(R.string.entry_image_description, name)
+                } else {
+                    null
+                },
+                modifier = Modifier
+                    .widthIn(max = 360.dp)
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(24.dp))
+            )
+        }
         if (!imageAvailable) {
             Text(
                 text = stringResource(R.string.detail_image_unavailable),
@@ -144,7 +156,7 @@ private fun EntryDetails(
 
         Text(
             text = name,
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary
         )
         DetailField(
@@ -163,11 +175,24 @@ private fun EntryDetails(
             color = MaterialTheme.colorScheme.primary
         )
         val locations = entry.commonLocations.orEmpty().filter(String::isNotBlank)
-        if (locations.isEmpty()) {
-            Text(stringResource(R.string.detail_locations_empty))
-        } else {
-            locations.forEach { location ->
-                Text(location, style = MaterialTheme.typography.bodyLarge)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (locations.isEmpty()) {
+                    Text(stringResource(R.string.detail_locations_empty))
+                } else {
+                    locations.forEach { location ->
+                        Text(location, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
             }
         }
     }
@@ -178,13 +203,24 @@ private fun DetailField(
     label: String,
     value: String
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         )
-        Text(text = value, style = MaterialTheme.typography.bodyLarge)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(text = value, style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 

@@ -1,9 +1,9 @@
 <resources>
     <style name="Theme.HyruleCompendium" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:statusBarColor">#F7F8F4</item>
-        <item name="android:navigationBarColor">#183B2B</item>
+        <item name="android:statusBarColor">@color/app_window_background</item>
+        <item name="android:navigationBarColor">@color/app_system_bar</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">#F7F8F4</item>
+        <item name="android:windowBackground">@color/app_window_background</item>
     </style>
 </resources>

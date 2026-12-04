@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_window_background">#111A14</color>
+    <color name="app_system_bar">#18251C</color>
+    <color name="launcher_background">#101811</color>
+    <color name="placeholder_surface">#2C392F</color>
+    <color name="placeholder_mark">#B8CE91</color>
+</resources>

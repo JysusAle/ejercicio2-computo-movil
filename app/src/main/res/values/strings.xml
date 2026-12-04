@@ -36,4 +36,5 @@
     <string name="detail_not_found">Entry not found</string>
     <string name="detail_load_error">Unable to load entry</string>
     <string name="detail_loading">Loading entry details</string>
+    <string name="session_redirecting">Restoring your session</string>
 </resources>

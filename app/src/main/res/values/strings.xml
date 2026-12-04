@@ -25,6 +25,15 @@
     <string name="entries_load_error">Unable to load entries</string>
     <string name="action_retry">Retry</string>
     <string name="entry_image_description">Image of %1$s</string>
-    <string name="detail_placeholder">Entry details will be available in the next build.</string>
-    <string name="detail_placeholder_id">Selected entry ID: %1$d</string>
+    <string name="detail_category_label">Category</string>
+    <string name="detail_category_unavailable">Category unavailable</string>
+    <string name="detail_name_unavailable">Entry name unavailable</string>
+    <string name="detail_description_label">Description</string>
+    <string name="detail_description_unavailable">Description unavailable</string>
+    <string name="detail_locations_label">Common locations</string>
+    <string name="detail_locations_empty">No common locations available</string>
+    <string name="detail_image_unavailable">Image unavailable</string>
+    <string name="detail_not_found">Entry not found</string>
+    <string name="detail_load_error">Unable to load entry</string>
+    <string name="detail_loading">Loading entry details</string>
 </resources>

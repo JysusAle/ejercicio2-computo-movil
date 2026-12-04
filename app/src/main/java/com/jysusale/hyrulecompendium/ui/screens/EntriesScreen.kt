@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,6 +48,7 @@ fun EntriesScreen(
 ) {
     var retryKey by remember(category) { mutableIntStateOf(0) }
     var uiState by remember(category) { mutableStateOf<EntriesUiState>(EntriesUiState.Loading) }
+    val listState = rememberLazyListState()
 
     LaunchedEffect(category.apiKey, retryKey) {
         uiState = EntriesUiState.Loading
@@ -98,6 +100,7 @@ fun EntriesScreen(
                 retry = { retryKey++ }
             )
             is EntriesUiState.Content -> LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),

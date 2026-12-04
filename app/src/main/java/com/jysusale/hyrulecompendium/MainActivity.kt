@@ -22,7 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.jysusale.hyrulecompendium.ui.CompendiumCategory
-import com.jysusale.hyrulecompendium.ui.screens.DetailPlaceholderScreen
+import com.jysusale.hyrulecompendium.ui.screens.EntryDetailScreen
 import com.jysusale.hyrulecompendium.ui.screens.EntriesScreen
 import com.jysusale.hyrulecompendium.ui.screens.HomeScreen
 import com.jysusale.hyrulecompendium.ui.screens.LoginScreen
@@ -98,13 +98,15 @@ class MainActivity : ComponentActivity() {
                                         category = category,
                                         onBack = { navController.popBackStack() },
                                         onEntrySelected = { entryId ->
-                                            navController.navigate(DetailDestination(entryId))
+                                            navController.navigate(EntryDetailDestination(entryId)) {
+                                                launchSingleTop = true
+                                            }
                                         }
                                     )
                                 }
                             }
                         }
-                        composable<DetailDestination> { backStackEntry ->
+                        composable<EntryDetailDestination> { backStackEntry ->
                             if (!isAuthenticated) {
                                 LaunchedEffect(Unit) {
                                     navController.navigate(LoginDestination) {
@@ -114,8 +116,8 @@ class MainActivity : ComponentActivity() {
                                 }
                                 Redirecting()
                             } else {
-                                val route = backStackEntry.toRoute<DetailDestination>()
-                                DetailPlaceholderScreen(
+                                val route = backStackEntry.toRoute<EntryDetailDestination>()
+                                EntryDetailScreen(
                                     entryId = route.entryId,
                                     onBack = { navController.popBackStack() }
                                 )
@@ -148,4 +150,4 @@ private data object HomeDestination
 private data class EntriesDestination(val categoryKey: String)
 
 @Serializable
-private data class DetailDestination(val entryId: Int)
+private data class EntryDetailDestination(val entryId: Int)

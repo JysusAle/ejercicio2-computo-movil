@@ -12,11 +12,19 @@
     <string name="error_email_format">Enter a valid email address</string>
     <string name="error_password_required">Password is required</string>
     <string name="error_invalid_credentials">Invalid email or password</string>
-    <string name="home_subtitle">You are signed in to the demo home.</string>
+    <string name="home_category_prompt">Choose a category to browse.</string>
     <string name="action_sign_out">Sign out</string>
     <string name="category_creatures">Creatures</string>
     <string name="category_equipment">Equipment</string>
     <string name="category_materials">Materials</string>
     <string name="category_monsters">Monsters</string>
     <string name="category_treasure">Treasure</string>
+    <string name="action_back">Back</string>
+    <string name="entries_loading">Loading entries</string>
+    <string name="entries_empty">No entries found</string>
+    <string name="entries_load_error">Unable to load entries</string>
+    <string name="action_retry">Retry</string>
+    <string name="entry_image_description">Image of %1$s</string>
+    <string name="detail_placeholder">Entry details will be available in the next build.</string>
+    <string name="detail_placeholder_id">Selected entry ID: %1$d</string>
 </resources>

@@ -20,6 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.jysusale.hyrulecompendium.ui.CompendiumCategory
+import com.jysusale.hyrulecompendium.ui.screens.DetailPlaceholderScreen
+import com.jysusale.hyrulecompendium.ui.screens.EntriesScreen
 import com.jysusale.hyrulecompendium.ui.screens.HomeScreen
 import com.jysusale.hyrulecompendium.ui.screens.LoginScreen
 import com.jysusale.hyrulecompendium.ui.theme.HyruleCompendiumTheme
@@ -55,7 +59,12 @@ class MainActivity : ComponentActivity() {
                         }
                         composable<HomeDestination> {
                             if (isAuthenticated) {
-                                HomeScreen(onSignOut = { isAuthenticated = false })
+                                HomeScreen(
+                                    onCategorySelected = { categoryKey ->
+                                        navController.navigate(EntriesDestination(categoryKey))
+                                    },
+                                    onSignOut = { isAuthenticated = false }
+                                )
                             } else {
                                 LaunchedEffect(isAuthenticated) {
                                     navController.navigate(LoginDestination) {
@@ -64,6 +73,52 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 Redirecting()
+                            }
+                        }
+                        composable<EntriesDestination> { backStackEntry ->
+                            if (!isAuthenticated) {
+                                LaunchedEffect(Unit) {
+                                    navController.navigate(LoginDestination) {
+                                        popUpTo(navController.graph.id)
+                                        launchSingleTop = true
+                                    }
+                                }
+                                Redirecting()
+                            } else {
+                                val route = backStackEntry.toRoute<EntriesDestination>()
+                                val category = CompendiumCategory.values()
+                                    .firstOrNull { it.apiKey == route.categoryKey }
+                                if (category == null) {
+                                    LaunchedEffect(route.categoryKey) {
+                                        navController.popBackStack()
+                                    }
+                                    Redirecting()
+                                } else {
+                                    EntriesScreen(
+                                        category = category,
+                                        onBack = { navController.popBackStack() },
+                                        onEntrySelected = { entryId ->
+                                            navController.navigate(DetailDestination(entryId))
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                        composable<DetailDestination> { backStackEntry ->
+                            if (!isAuthenticated) {
+                                LaunchedEffect(Unit) {
+                                    navController.navigate(LoginDestination) {
+                                        popUpTo(navController.graph.id)
+                                        launchSingleTop = true
+                                    }
+                                }
+                                Redirecting()
+                            } else {
+                                val route = backStackEntry.toRoute<DetailDestination>()
+                                DetailPlaceholderScreen(
+                                    entryId = route.entryId,
+                                    onBack = { navController.popBackStack() }
+                                )
                             }
                         }
                     }
@@ -88,3 +143,9 @@ private data object LoginDestination
 
 @Serializable
 private data object HomeDestination
+
+@Serializable
+private data class EntriesDestination(val categoryKey: String)
+
+@Serializable
+private data class DetailDestination(val entryId: Int)

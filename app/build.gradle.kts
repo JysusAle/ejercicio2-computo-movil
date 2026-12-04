@@ -42,6 +42,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.okhttp)
+    implementation(libs.glide.compose) {
+        exclude(group = "com.github.bumptech.glide", module = "recyclerview-integration")
+    }
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
